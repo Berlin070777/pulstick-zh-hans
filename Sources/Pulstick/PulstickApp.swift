@@ -75,7 +75,7 @@ struct MenuBarLabel: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(engine.isPlaying ? Text("Pulstick, playing at \(Int(engine.bpm)) BPM") : Text("Pulstick, stopped"))
+        .accessibilityLabel(engine.isPlaying ? Text("Paulin节拍, playing at \(Int(engine.bpm)) BPM") : Text("Paulin节拍, stopped"))
     }
 }
 

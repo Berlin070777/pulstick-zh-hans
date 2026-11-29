@@ -8,15 +8,18 @@
     <array>
         <string>en</string>
         <string>ja</string>
+        <string>zh-Hans</string>
     </array>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleExecutable</key>
     <string>Pulstick</string>
     <key>CFBundleIdentifier</key>
-    <string>com.local.Pulstick</string>
+    <string>com.paulin.metronome</string>
+    <key>CFBundleDisplayName</key>
+    <string>Paulin节拍</string>
     <key>CFBundleName</key>
-    <string>Pulstick</string>
+    <string>Paulin节拍</string>
     <key>CFBundleVersion</key>
     <string>2</string>
     <key>CFBundleShortVersionString</key>

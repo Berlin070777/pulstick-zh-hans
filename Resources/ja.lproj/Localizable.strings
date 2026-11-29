@@ -67,8 +67,8 @@
 "Tempo" = "テンポ";
 "Preset %lld" = "プリセット %lld";
 "%lld beats" = "%lld 拍";
-"Pulstick, playing at %lld BPM" = "Pulstick、%lld BPM で再生中";
-"Pulstick, stopped" = "Pulstick、停止中";
+"Paulin节拍, playing at %lld BPM" = "Paulin节拍、%lld BPM で再生中";
+"Paulin节拍, stopped" = "Paulin节拍、停止中";
 
 /* Click sound */
 "Beep" = "電子音";
@@ -100,6 +100,7 @@
 "Tempo ±1 (⇧: ±5)" = "テンポ ±1（⇧ で ±5）";
 "Mute / unmute" = "ミュート切り替え";
 "Choose a preset" = "プリセットを選ぶ";
+"shortcut.space" = "スペースキー";
 
 /* Practice timer */
 "Stop After" = "自動停止";
@@ -110,7 +111,7 @@
 "Last 7 days: %@" = "直近 7 日間：%@";
 
 /* Welcome */
-"Pulstick lives in your menu bar" = "Pulstick はメニューバーにいます";
+"Paulin节拍 lives in your menu bar" = "Paulin节拍 はメニューバーにいます";
 "Click the metronome icon at the top right of the screen to open it." = "画面右上のメトロノームのアイコンから開けます。";
 "Click the icon to set the tempo and press Space to play." = "アイコンを開いてテンポを決め、スペースキーで再生します。";
 "Press ⌃⌥M in any app to start or stop." = "どのアプリを使っていても、⌃⌥M で再生・停止できます。";
@@ -164,9 +165,9 @@
 "Add songs from a setlist on the clipboard" = "クリップボードのセットリストから曲を追加";
 "Songs copied: %lld" = "%lld 曲をコピーしました";
 "Songs added or updated: %lld" = "%lld 曲を追加・更新しました";
-"No Pulstick setlist on the clipboard" = "クリップボードに Pulstick のセットリストがありません";
+"No Paulin节拍 setlist on the clipboard" = "クリップボードに Paulin节拍 のセットリストがありません";
 "Couldn't copy the setlist" = "セットリストをコピーできませんでした";
-"This setlist needs a newer version of Pulstick" = "このセットリストを読むには、新しい版の Pulstick が必要です";
+"This setlist needs a newer version of Paulin节拍" = "このセットリストを読むには、新しい版の Paulin节拍 が必要です";
 
 /* Right-click tips in the shortcut list */
 "Right-click" = "右クリック";

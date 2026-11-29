@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 
 ./build.sh > /dev/null
-APP=build/Pulstick.app/Contents/MacOS/Pulstick
+APP='build/Paulin节拍.app/Contents/MacOS/Pulstick'
 OPTIONS=(--trainer --gap --log --song)
 
 render() { # 言語 出力先ディレクトリ

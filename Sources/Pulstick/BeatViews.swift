@@ -193,13 +193,14 @@ struct BPMDisplay: View {
     /// 通常時の小見出し。いまの曲があれば曲名（リハーサル中に [ ] で切り替えても分かるように）。
     /// スピードトレーナーで練習中は、次にテンポが変わるまでの小節数を続けて出す
     private var subtitle: some View {
-        HStack(spacing: 0) {
+        let marking = String(localized: String.LocalizationValue(TempoMarking.name(for: engine.bpm)))
+        return HStack(spacing: 0) {
             if let song = engine.currentSong {
-                Text("\(song.name) · \(TempoMarking.name(for: engine.bpm))")
+                Text("\(song.name) · \(marking)")
                     .lineLimit(1)
                     .truncationMode(.middle)
             } else {
-                Text("\(TempoMarking.name(for: engine.bpm)) · BPM")
+                Text("\(marking) · BPM")
             }
             if engine.speedTrainerEnabled {
                 TempoStepCountdown(

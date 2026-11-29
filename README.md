@@ -1,59 +1,28 @@
-# Pulstick
+# Paulin节拍
 
-A minimal metronome that lives in your macOS menu bar.
+Paulin节拍是一款 macOS 菜单栏节拍器。点击屏幕顶部的节拍器图标，即可设置速度、拍型和练习方式。
 
-**https://ash1day.github.io/Pulstick/** ([日本語](https://ash1day.github.io/Pulstick/ja/))
+## 快速上手
 
-<img src="docs/screenshot.png" alt="Pulstick popover" width="320">
+- **设定速度**。点击速度数字可直接输入（30–300 BPM），也可跟着节奏连续点按「跟拍定速」。BPM 表示每分钟的拍数。
+- **设置拍型**。用 − 和 + 调整每小节的拍数。点击某一拍，可在弱拍、强拍和休止之间切换。右键单击可直接选择，右键单击预设可保存当前拍型。
+- **使用练习模式**。「逐步提速」按设定的小节间隔提速。「静音小节」交替播放和静音，用来练习自己稳住速度。右键单击「开始」，可以设置定时停止或先听一到两小节预备拍。
+- **保存曲目**。打开曲目列表，用曲名保存速度、拍型和节拍细分。可以为曲目降速练习，也可以复制曲单与乐队成员分享。
+- **用快捷键控制**。面板打开时可按空格键开始或停止。全局快捷键 ⌃⌥M（Control–Option–M）也可开始或停止，⌃⌥T 可跟拍定速。面板底部的键盘图标可查看可用快捷键。
 
-## Features
+## 构建和运行
 
-- Tempo 30–300 BPM: drag, use the ± buttons (hold to keep going) or arrow keys, tap along, or click the number and type
-- Up to 16 beats per bar; click a beat to cycle normal → accent → rest, or right-click it to pick one (e.g. click only on 2 and 4), plus four presets you can overwrite (right-click)
-- Songs: save the tempo, beat pattern and subdivision under a song name, recall it in one click, and see how long you have practised each song. Songs keep setlist order (right-click to move, update with the current settings, delete, or practise at 70–90 % of the tempo) and `[` / `]` step through them. Copy and paste a setlist to share it with your band
-- Subdivisions: eighths, triplets, swing, sixteenths
-- Three click sounds (beep, wood, tick), all synthesized in code
-- Mute: click the speaker to silence the click while the beat display (and the menu bar beat number) keeps going
-- Speed trainer: raise the tempo by N BPM every M bars up to a target, optionally repeating from the start tempo. The line under the BPM counts down to the next step, and VoiceOver announces each new tempo
-- Silent bars: play N bars, then mute M bars to check you hold the tempo yourself
-- Menu bar shows the BPM while playing; the Play button shows practice time
-- Practice timer and count-in: right-click Play to stop automatically after 5–60 minutes, or to hear one or two bars before you start
-- Practice log: minutes practised today and a 7-day chart (right-click to reset)
-- Global shortcuts: <kbd>⌃⌥M</kbd> play/stop, <kbd>⌃⌥T</kbd> tap tempo, <kbd>⌃⌥,</kbd> / <kbd>⌃⌥.</kbd> previous/next song
-- Settings are remembered between launches
-- Follows the system accent colour, light and dark mode
-- English and Japanese UI (follows the system language), VoiceOver labels, and Reduce Motion / Increase Contrast support
+需要 macOS 15 或更新版本。构建需要完整的 Xcode。
 
-See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
-
-## Build
-
-```bash
+```sh
 ./build.sh
+open './build/Paulin节拍.app'
 ```
 
-Requires Xcode (the SwiftUI macros are not in the Command Line Tools alone). `build.sh` uses Xcode automatically when `xcode-select` points at the CLT.
+应用随系统或为应用单独指定的语言显示简体中文、英语或日语。可以在 macOS「系统设置 → 通用 → 语言与地区 → 应用程序」为 Paulin节拍选择「简体中文」。
 
-## Development
+运行 `swift test` 可检查节拍逻辑和本地化。设置 `UNIVERSAL=1` 再执行 `./build.sh`，可构建同时支持 Apple 芯片和 Intel 的版本。
 
-```bash
-./dev.sh                     # rebuild and relaunch the app
-swift test                   # unit tests (silent: they never play audio)
-.build/debug/Pulstick --snapshot out.png [--dark] [--beats N] [--trainer] [--gap] [--log] [--songs] [--muted] [--shortcuts] [--timer] [--contrast] [--welcome] [--rests] [--song] [--countdown]
-                             # render the popover to a PNG without launching the app
-./scripts/update-screenshots.sh  # refresh the landing page screenshots (English and Japanese)
-```
+## 项目来源
 
-## Release
-
-Push a tag such as `v1.1.0`; GitHub Actions runs the tests, builds a universal (Apple Silicon + Intel), ad-hoc signed app and attaches `Pulstick.zip` to the release. Locally, `UNIVERSAL=1 ./build.sh` does the same build. The app is not notarized, so on first launch macOS asks for confirmation: right-click `Pulstick.app` and choose **Open**.
-
-## App icon
-
-```bash
-swift scripts/make-icon.swift   # regenerates Resources/AppIcon.icns and docs/icon.png
-```
-
-## License
-
-MIT
+Paulin节拍基于 Yoshihiro Ashida 的 Pulstick，保留了原项目的 Git 历史和 MIT 许可。[Pulstick 原仓库](https://github.com/ash1day/Pulstick)

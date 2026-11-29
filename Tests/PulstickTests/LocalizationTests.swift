@@ -9,8 +9,8 @@ struct LocalizationTests {
     private let root = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
 
-    private func japaneseStrings() throws -> [String: String] {
-        let url = root.appendingPathComponent("Resources/ja.lproj/Localizable.strings")
+    private func strings(for language: String) throws -> [String: String] {
+        let url = root.appendingPathComponent("Resources/\(language).lproj/Localizable.strings")
         let data = try Data(contentsOf: url)
         let plist = try PropertyListSerialization.propertyList(from: data, format: nil)
         return try #require(plist as? [String: String])
@@ -36,66 +36,102 @@ struct LocalizationTests {
         Set(try matches(of: #"String\(localized: "([^"]+)""#).map { $0.groups[0] })
     }
 
-    @Test func japaneseStringsFileParses() throws {
-        #expect(try !japaneseStrings().isEmpty)
+    @Test(arguments: ["ja", "zh-Hans"])
+    func localizedStringsFileParses(_ language: String) throws {
+        #expect(try !strings(for: language).isEmpty)
     }
 
-    @Test func everySemanticKeyHasJapaneseTranslation() throws {
+    @Test(arguments: ["ja", "zh-Hans"])
+    func everySemanticKeyHasTranslation(_ language: String) throws {
         let keys = try semanticKeysInSources()
         #expect(!keys.isEmpty)
-        let translated = Set(try japaneseStrings().keys)
+        let translated = Set(try strings(for: language).keys)
         #expect(keys.subtracting(translated).isEmpty, "missing: \(keys.subtracting(translated).sorted())")
     }
 
     /// ステッパーを差し込む文の訳で、差し込み番号が英語と食い違っていないこと。
     /// 食い違うと実行時はステッパーが黙って欠けるので、ここで検出する
-    @Test func sentenceTemplatesUseTheSameSlotsAsEnglish() throws {
-        let japanese = try japaneseStrings()
+    @Test(arguments: ["ja", "zh-Hans"])
+    func sentenceTemplatesUseTheSameSlotsAsEnglish(_ language: String) throws {
+        let translations = try strings(for: language)
         var checked = 0
         for match in try matches(of: #"String\(localized: "([^"]+)", defaultValue: "([^"]*%\d+\$@[^"]*)"\)"#) {
             let key = match.groups[0]
             let english = match.groups[1]
-            let translated = try #require(japanese[key], "missing: \(key)")
+            let translated = try #require(translations[key], "missing: \(key)")
             #expect(slots(in: translated) == slots(in: english), "\(key)")
-            #expect(slots(in: english) == Set(0..<slots(in: english).count), "\(key) は 1 から連番にする")
+            #expect(slots(in: english) == Array(0..<slots(in: english).count), "\(key) は 1 から連番にする")
             checked += 1
         }
         #expect(checked >= 4)
     }
 
-    private func slots(in template: String) -> Set<Int> {
-        Set(SentenceTemplate.parse(template).compactMap {
+    private func slots(in template: String) -> [Int] {
+        SentenceTemplate.parse(template).compactMap {
             if case .slot(let index) = $0 { index } else { nil }
-        })
+        }.sorted()
     }
 
-    /// Text("…") や .help("…") などに直接書いた文言に日本語訳があること。
-    /// 訳が無いと日本語の画面に英語がそのまま出るので、ここで検出する
-    @Test func everyLiteralUIStringHasJapaneseTranslation() throws {
+    /// Text、ツールチップやメニューなどに直接書いた文言に訳があること。
+    @Test(arguments: ["ja", "zh-Hans"])
+    func everyLiteralUIStringHasTranslation(_ language: String) throws {
         let callSites = [
             #"(?<![A-Za-z])Text\("((?:[^"\\]|\\.)*)"\)"#,
             #"\.help\("((?:[^"\\]|\\.)*)""#,
             #"(?<![A-Za-z])Button\("((?:[^"\\]|\\.)*)""#,
             #"(?<![A-Za-z])Label\("((?:[^"\\]|\\.)*)", systemImage"#,
             #"Picker\("((?:[^"\\]|\\.)*)""#,
+            #"TextField\("((?:[^"\\]|\\.)*)""#,
+            #"\.confirmationDialog\("((?:[^"\\]|\\.)*)""#,
+            #"section\("((?:[^"\\]|\\.)*)""#,
+            #"row\("(?:[^"\\]|\\.)*", "((?:[^"\\]|\\.)*)""#,
             #"(?:title|help|label): "((?:[^"\\]|\\.)*)""#,
             #"LocalizedStringKey\("((?:[^"\\]|\\.)*)"\)"#,
             #"case \([a-z]+, [a-z]+\): "((?:[^"\\]|\\.)*)""#,
             #"mouseTip\("((?:[^"\\]|\\.)*)""#,
             #"mouseTip\("(?:[^"\\]|\\.)*", "((?:[^"\\]|\\.)*)""#,
         ]
-        let japanese = try japaneseStrings()
+        let translations = try strings(for: language)
         var missing: [String] = []
         for pattern in callSites {
             for match in try matches(of: pattern, excluding: ["Snapshot.swift"]) {
                 let literal = match.groups[0]
                 guard isTranslatable(literal) else { continue }
-                if !candidateKeys(for: literal).contains(where: { japanese[$0] != nil }) {
+                if !candidateKeys(for: literal).contains(where: { translations[$0] != nil }) {
                     missing.append("\(match.file): \(literal)")
                 }
             }
         }
-        #expect(missing.isEmpty, "missing ja: \(Set(missing).sorted())")
+        #expect(missing.isEmpty, "missing \(language): \(Set(missing).sorted())")
+    }
+
+    @Test func chineseTranslationsPreserveFormatArguments() throws {
+        let translations = try strings(for: "zh-Hans")
+        for (key, source) in try strings(for: "ja") {
+            let expected = try formatArguments(in: source)
+            guard !expected.isEmpty else { continue }
+            let translated = try #require(translations[key], "missing: \(key)")
+            #expect(try formatArguments(in: translated) == expected, "\(key)")
+        }
+    }
+
+    @Test func everyTempoMarkingHasChineseTranslation() throws {
+        let translations = try strings(for: "zh-Hans")
+        let markings = Set((30...300).map { TempoMarking.name(for: Double($0)) })
+        #expect(markings.allSatisfy { translations[$0] != nil })
+    }
+
+    private func formatArguments(in text: String) throws -> [String] {
+        let pattern = try NSRegularExpression(pattern: #"%%|%(?:(\d+)\$)?(lld|@)"#)
+        return pattern.matches(in: text, range: NSRange(text.startIndex..., in: text))
+            .filter { $0.range(at: 2).location != NSNotFound }
+            .enumerated()
+            .map { index, match in
+                let position = Range(match.range(at: 1), in: text).map { String(text[$0]) } ?? String(index + 1)
+                let type = text[Range(match.range(at: 2), in: text)!]
+                return "\(position):\(type)"
+            }
+            .sorted()
     }
 
     /// 記号・数字・補間だけの文言は訳さないので検査しない（"\(x)%" や "♩=\(x)" など）。

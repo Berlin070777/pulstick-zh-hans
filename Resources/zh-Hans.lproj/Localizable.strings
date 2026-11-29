@@ -1,0 +1,183 @@
+/* 主界面、拍型与预设 */
+"Remove a beat" = "每小节减少一拍";
+"Add a beat" = "每小节增加一拍";
+"Click a beat to switch it: normal → accent → rest · right-click to choose" = "点击某一拍可在弱拍、强拍和休止之间切换，右键可直接选择";
+"Click to type a tempo" = "点击数字，输入速度";
+"Slower (↓, ⇧↓ for −5)" = "减慢速度（↓ 减 1，⇧↓ 减 5）";
+"Faster (↑, ⇧↑ for +5)" = "加快速度（↑ 加 1，⇧↑ 加 5）";
+"Silent bar · keep counting" = "静音小节 · 继续数拍";
+"Preset %lld (key %lld) · right-click to save or reset" = "预设 %lld（按 %lld 键切换），右键可保存或恢复默认";
+"Save Current Pattern Here" = "将当前拍型保存到此预设";
+"Reset to Default" = "恢复默认拍型";
+
+/* 节拍细分 */
+"Quarter notes (no subdivision)" = "四分音符（不细分）";
+"Eighth notes" = "八分音符";
+"Triplets" = "三连音";
+"Swing" = "摇摆节奏（Swing）";
+"Sixteenth notes" = "十六分音符";
+
+/* 逐步提速与静音小节 */
+"Speed Trainer" = "逐步提速";
+"Gradually raise the tempo while playing" = "播放时每隔指定的小节数提速，直到达到目标速度";
+"Go back to the tempo you started at" = "回到本次练习的起始速度";
+"Speed trainer on / off" = "开关逐步提速";
+"Back to the start tempo" = "回到起始速度";
+"trainer.sentence.one" = "每 %2$@ 小节 %1$@ BPM，至 %3$@";
+"trainer.sentence.other" = "每 %2$@ 小节 %1$@ BPM，至 %3$@";
+"tempo.announcement" = "当前速度 %lld BPM";
+"Silent Bars" = "静音小节";
+"Mute some bars to check that you hold the tempo on your own" = "让节拍器周期性静音，练习在没有提示音时保持速度";
+"gap.sentence.one" = "有声 %1$@ 小节，静音 %2$@ 小节";
+"gap.sentence.other" = "有声 %1$@ 小节，静音 %2$@ 小节";
+"Repeat" = "循环";
+"Repeat: after the target tempo, start again from the first tempo" = "达到目标速度后，回到起始速度再练一轮";
+"BPM increase" = "每次增加的 BPM";
+"Bars per step" = "每次提速间隔的小节数";
+"Target tempo" = "目标速度";
+"Bars to play" = "有声小节数";
+"Bars to mute" = "静音小节数";
+"Slower" = "减慢速度";
+"Faster" = "加快速度";
+"Reached the target tempo" = "已达到目标速度";
+"+%lld next bar" = "下一小节 +%lld";
+"+%lld in %lld bars" = "再过 %2$lld 小节 +%1$lld";
+"Back to the start next bar" = "下一小节回到起始速度";
+"Back to the start in %lld bars" = "再过 %lld 小节回到起始速度";
+
+/* 播放控制、预备拍与定时停止 */
+"Tap" = "跟拍定速";
+"Play" = "开始";
+"Tap along to set the tempo (T, or ⌃⌥T from any app)" = "跟着节奏连续点击，设定速度（T，或在任意应用按 ⌃⌥T）";
+"Tap along to set the tempo (T)" = "跟着节奏连续点击，设定速度（T）";
+"Stop (Space, or ⌃⌥M from any app)" = "停止（空格键，或在任意应用按 ⌃⌥M）";
+"Stop (Space)" = "停止（空格键）";
+"Play (Space, or ⌃⌥M from any app)" = "开始（空格键，或在任意应用按 ⌃⌥M）";
+"Play (Space)" = "开始（空格键）";
+"Right-click for a practice timer and count-in" = "右键可设置定时停止和预备拍";
+"Stop After" = "定时停止";
+"Don't Stop" = "不设时限";
+"%lld min" = "%lld 分钟";
+"Count-in" = "预备拍";
+"No Count-in" = "无预备拍";
+"1-bar count-in" = "预备拍：1 小节";
+"2-bar count-in" = "预备拍：2 小节";
+"1 Bar" = "1 小节";
+"2 Bars" = "2 小节";
+"Mute" = "静音";
+"Unmute (M)" = "取消静音（M）";
+"Mute the click (M) · the beat display keeps going" = "静音（M），屏幕仍会显示当前拍";
+
+/* 音色、设置与练习记录 */
+"Accent volume" = "强拍音量";
+"Beat volume" = "弱拍音量";
+"Launch at Login" = "登录时启动";
+"Quit" = "退出";
+"On" = "开";
+"Off" = "关";
+"Beep" = "电子音";
+"Wood" = "木块音";
+"Tick" = "滴答声";
+"Today %lld min" = "今天练习 %lld 分钟";
+"Practice time is counted while the metronome plays" = "节拍器运行时会累计练习时间";
+"Last 7 days" = "最近 7 天";
+"Last 7 days: %@" = "最近 7 天：%@";
+"Reset Practice History…" = "清除练习记录…";
+"This clears today's minutes, the 7-day chart and each song's practice time and best tempo. Your songs stay." = "将清除今日练习时长、最近 7 天的统计，以及每首曲目的练习时长和最高速度。已保存的曲目会保留。";
+"Reset practice history?" = "要清除练习记录吗？";
+"Reset" = "清除记录";
+
+/* 曲目和曲单 */
+"Songs" = "曲目";
+"Songs: save and recall tempos" = "保存或调用曲目的节拍设置";
+"Song name" = "曲名";
+"Save" = "保存";
+"Save the current tempo, beats and subdivision under this name" = "用这个曲名保存当前速度、拍型和节拍细分";
+"Save the current tempo and beat pattern under a song name to recall it with one click. Songs stay in the order you add them, like a setlist." = "为当前速度、拍型和节拍细分取个曲名。保存后，点一下曲目就能调用设置。曲目按添加顺序排列，可用作练习或演出的曲单。";
+"Delete" = "删除";
+"Delete %@" = "删除「%@」";
+"Practised %@" = "已练习 %@";
+"Move Up" = "上移";
+"Move Down" = "下移";
+"Best ♩=%lld" = "最高速度 ♩=%lld";
+"Practise at %@" = "以原速的 %@ 练习";
+"Ramp Up from 70%% to ♩=%lld" = "从原速的 70%% 逐步提速至 ♩=%lld";
+"Start at 70% of the tempo and let the speed trainer raise it to the song's tempo" = "从曲目速度的 70% 起步，逐步提速至曲目的原设速度";
+"Copy the setlist to share it with your band" = "复制曲单，方便分享给乐队成员";
+"Add songs from a setlist on the clipboard" = "从剪贴板中的曲单导入曲目";
+"Songs copied: %lld" = "已复制 %lld 首曲目";
+"Songs added or updated: %lld" = "已添加或更新 %lld 首曲目";
+"No Paulin节拍 setlist on the clipboard" = "剪贴板中没有可导入的曲单";
+"Couldn't copy the setlist" = "未能复制曲单";
+"This setlist needs a newer version of Paulin节拍" = "请先更新 Paulin节拍，再导入此曲单";
+"Update with Current Settings" = "用当前设置更新曲目";
+
+/* 快捷键、右键和鼠标操作 */
+"Keyboard shortcuts" = "键盘快捷键";
+"From any app" = "全局快捷键";
+"In this window" = "在节拍器面板中";
+"Play / Stop" = "开始 / 停止";
+"Tap tempo" = "跟拍定速";
+"Tempo ±1 (⇧: ±5)" = "速度 ±1（按住 ⇧ 时 ±5）";
+"Mute / unmute" = "切换静音";
+"Choose a preset" = "切换预设";
+"Previous / next song" = "上一首 / 下一首";
+"shortcut.space" = "空格键";
+"Right-click" = "右键";
+"Practice timer, count-in" = "设置定时停止和预备拍";
+"Today’s minutes" = "今日练习时长";
+"Reset the practice history" = "清除练习记录";
+"A preset" = "某个预设";
+"Save the current pattern" = "保存当前拍型";
+"A song" = "某首曲目";
+"Practise slower, update, delete" = "降速练习、更新或删除";
+"Click" = "点击";
+"A beat" = "某一拍";
+"Normal → accent → rest" = "弱拍 → 强拍 → 休止";
+"The tempo" = "速度数字";
+"Type a tempo" = "手动输入速度";
+"Hold − or +" = "长按 − 或 +";
+"Keep changing the tempo" = "连续调整速度";
+"Choose normal, accent or rest" = "选择弱拍、强拍或休止";
+
+/* 首次启动 */
+"Paulin节拍 lives in your menu bar" = "欢迎使用 Paulin节拍";
+"Click the metronome icon at the top right of the screen to open it." = "点击屏幕顶部菜单栏中的节拍器图标，即可打开面板。";
+"Click the icon to set the tempo and press Space to play." = "在面板中设定速度，按空格键开始打拍。";
+"Press ⌃⌥M in any app to start or stop." = "在任意应用中按 ⌃⌥M，即可开始或停止。";
+"Turn on “Launch at Login” under the gear at the bottom to keep it handy." = "点击面板底部的齿轮，可开启「登录时启动」。";
+"Got It" = "知道了";
+
+/* 旁白、控件组及数字格式 */
+"Beat %lld" = "第 %lld 拍";
+"Accented" = "强拍";
+"Not accented" = "弱拍";
+"Tempo" = "速度";
+"Preset %lld" = "预设 %lld";
+"%lld beats" = "%lld 拍";
+"Paulin节拍, playing at %lld BPM" = "Paulin节拍正在运行，速度 %lld BPM";
+"Paulin节拍, stopped" = "Paulin节拍已停止";
+"Rest" = "休止";
+"Presets" = "预设";
+"Subdivision" = "节拍细分";
+"Click sound" = "节拍音色";
+"Normal" = "弱拍";
+"Accent" = "强拍";
+"Sound" = "声音";
+"Settings" = "设置";
+"Volume, click sound and Launch at Login" = "设置音量、节拍音色和登录时启动";
+"%lld BPM" = "%lld BPM";
+"%@ · BPM" = "%@ · BPM";
+"%@ · %@" = "%1$@ · %2$@";
+
+/* 乐谱常用的意大利语速度术语 */
+"Grave" = "庄板";
+"Largo" = "广板";
+"Larghetto" = "小广板";
+"Adagio" = "柔板";
+"Andante" = "行板";
+"Moderato" = "中板";
+"Allegro" = "快板";
+"Vivace" = "活泼的快板";
+"Presto" = "急板";
+"Prestissimo" = "最急板";

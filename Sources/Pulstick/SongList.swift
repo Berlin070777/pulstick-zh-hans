@@ -207,8 +207,8 @@ struct SongList: View {
     private func pasteSetlist() {
         switch engine.importSetlist(NSPasteboard.general.string(forType: .string) ?? "") {
         case .imported(let count): shareStatus = Text("Songs added or updated: \(count)")
-        case .notASetlist: shareStatus = Text("No Pulstick setlist on the clipboard")
-        case .needsNewerVersion: shareStatus = Text("This setlist needs a newer version of Pulstick")
+        case .notASetlist: shareStatus = Text("No Paulin节拍 setlist on the clipboard")
+        case .needsNewerVersion: shareStatus = Text("This setlist needs a newer version of Paulin节拍")
         }
     }
 

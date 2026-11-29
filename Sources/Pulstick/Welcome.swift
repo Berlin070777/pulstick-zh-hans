@@ -21,7 +21,7 @@ enum Welcome {
         let window = NSWindow(
             contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false
         )
-        window.title = "Pulstick"
+        window.title = "Paulin节拍"
         window.isReleasedWhenClosed = false
         // ウインドウ → ビュー → 閉じる処理 → ウインドウ の循環参照を作らないよう弱参照で閉じる
         window.contentView = NSHostingView(rootView: WelcomeView { [weak window] in window?.close() })
@@ -65,7 +65,7 @@ struct WelcomeView: View {
             }
 
             VStack(spacing: 6) {
-                Text("Pulstick lives in your menu bar")
+                Text("Paulin节拍 lives in your menu bar")
                     .font(.system(size: 17, weight: .semibold))
                 Text("Click the metronome icon at the top right of the screen to open it.")
                     .font(.system(size: 12))

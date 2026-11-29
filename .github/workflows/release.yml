@@ -18,9 +18,9 @@ jobs:
         run: UNIVERSAL=1 ./build.sh
       # Finder でのコピーと同じく、拡張属性やリソースを保ったまま zip にする
       - name: Package
-        run: ditto -c -k --keepParent build/Pulstick.app Pulstick.zip
+        run: ditto -c -k --keepParent 'build/Paulin节拍.app' PaulinMetronome.zip
       # 書き込み権限を渡すので、サードパーティのアクションではなく公式の gh CLI を使う
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "$GITHUB_REF_NAME" Pulstick.zip --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" PaulinMetronome.zip --generate-notes

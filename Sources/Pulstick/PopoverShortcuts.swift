@@ -35,7 +35,7 @@ struct PopoverShortcut {
 
     static func all(presetCount: Int) -> [PopoverShortcut] {
         [
-            PopoverShortcut(display: "Space", label: "Play / Stop", bindings: [
+            PopoverShortcut(display: String(localized: "shortcut.space", defaultValue: "Space"), label: "Play / Stop", bindings: [
                 Binding(key: .space) { $0.toggle() },
             ]),
             PopoverShortcut(display: "↑ ↓", label: "Tempo ±1 (⇧: ±5)", bindings: [
