@@ -69,6 +69,8 @@
 "Mute the click (M) · the beat display keeps going" = "静音（M），屏幕仍会显示当前拍";
 
 /* 音色、设置与练习记录 */
+"Metronome volume" = "节拍器总音量";
+"Adjust the metronome without changing your Mac’s volume" = "单独调节节拍器音量，Mac 系统音量不变";
 "Accent volume" = "强拍音量";
 "Beat volume" = "弱拍音量";
 "Launch at Login" = "登录时启动";

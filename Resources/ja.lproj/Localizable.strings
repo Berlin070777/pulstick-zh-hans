@@ -49,6 +49,8 @@
 "Right-click for a practice timer and count-in" = "右クリックで練習タイマーとカウントイン";
 
 /* Volume & footer */
+"Metronome volume" = "メトロノーム全体の音量";
+"Adjust the metronome without changing your Mac’s volume" = "Mac 全体の音量を変えずに、メトロノームの音量だけを調整します";
 "Accent volume" = "強拍の音量";
 "Beat volume" = "弱拍の音量";
 "Launch at Login" = "ログイン時に起動";

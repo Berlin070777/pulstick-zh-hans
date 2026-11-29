@@ -110,14 +110,29 @@ struct TransportRow: View {
     }
 }
 
-/// 強拍・弱拍の音量。一度決めたらほとんど触らないので、設定のポップオーバーに置く
+/// メトロノーム全体と強拍・弱拍の音量を調整する
 struct VolumeRow: View {
     @ObservedObject var engine: PulstickEngine
 
     var body: some View {
-        HStack(spacing: 10) {
-            volumeSlider(value: $engine.accentVolume, accent: true)
-            volumeSlider(value: $engine.normalVolume, accent: false)
+        VStack(spacing: 8) {
+            HStack(spacing: 6) {
+                Text("Metronome volume")
+                    .fixedSize()
+                    .accessibilityHidden(true)
+                volumeControl($engine.masterVolume, label: Text("Metronome volume"))
+                Text(engine.masterVolume, format: .percent.precision(.fractionLength(0)))
+                    .monospacedDigit()
+                    .frame(minWidth: 32, alignment: .trailing)
+                    .accessibilityHidden(true)
+            }
+            .font(.system(size: 11, weight: .medium))
+            .help("Adjust the metronome without changing your Mac’s volume")
+
+            HStack(spacing: 10) {
+                beatVolumeSlider(value: $engine.accentVolume, accent: true)
+                beatVolumeSlider(value: $engine.normalVolume, accent: false)
+            }
         }
         // ミュート中は音量を動かしても鳴らないことが分かるよう、色を抜く
         .saturation(engine.isMuted ? 0 : 1)
@@ -125,7 +140,7 @@ struct VolumeRow: View {
     }
 
     /// 拍のメニューと同じ「強」「弱」の言葉で、どちらの音量かを示す（記号だけだと再生中の拍の表示と紛れる）
-    private func volumeSlider(value: Binding<Double>, accent: Bool) -> some View {
+    private func beatVolumeSlider(value: Binding<Double>, accent: Bool) -> some View {
         let name = accent ? Text("Accent volume") : Text("Beat volume")
         return HStack(spacing: 5) {
             // 長いほうのラベルの幅を両方で確保し、言語によらず 2 本のスライダーを同じ長さにする
@@ -137,14 +152,18 @@ struct VolumeRow: View {
             .font(.system(size: 10, weight: .medium))
             .foregroundColor(.secondary)
             .fixedSize()
-            CustomSlider(value: value, range: 0...1, step: 0.01, tint: accent ? .accentColor : .gray, accessibilityStep: 0.05)
-                .frame(height: 16)
-                .accessibilityLabel(name)
-                .accessibilityValue(Text("\(Int(value.wrappedValue * 100))%"))
+            volumeControl(value, label: name, tint: accent ? .accentColor : .gray)
         }
         // ラベルの長さが違っても 2 本のスライダーの幅を等しくする
         .frame(maxWidth: .infinity)
         .help(name)
+    }
+
+    private func volumeControl(_ value: Binding<Double>, label: Text, tint: Color = .accentColor) -> some View {
+        CustomSlider(value: value, range: 0...1, step: 0.01, tint: tint, accessibilityStep: 0.05)
+            .frame(height: 16)
+            .accessibilityLabel(label)
+            .accessibilityValue(Text(value.wrappedValue, format: .percent.precision(.fractionLength(0))))
     }
 }
 

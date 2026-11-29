@@ -8,6 +8,7 @@ enum SettingsKeys {
     static let beats = "pulstick.beats"
     static let accents = "pulstick.accents"
     static let rests = "pulstick.rests"
+    static let masterVolume = "pulstick.masterVolume"
     static let accentVolume = "pulstick.accentVolume"
     static let normalVolume = "pulstick.normalVolume"
     static let subdivision = "pulstick.subdivision"
@@ -30,6 +31,7 @@ struct StoredSettings {
     var accentBeats: Set<Int> = [0]
     var restBeats: Set<Int> = []
     var subdivision: Subdivision = .quarter
+    var masterVolume = 1.0
     var accentVolume = 1.0
     var normalVolume = 0.7
     var clickSound: ClickSound = .beep
@@ -61,6 +63,9 @@ struct StoredSettings {
         restBeats = pattern.restSet
         if let raw = store.object(forKey: SettingsKeys.subdivision) as? Int, let saved = Subdivision(rawValue: raw) {
             subdivision = saved
+        }
+        if let saved = store.object(forKey: SettingsKeys.masterVolume) as? Double, saved.isFinite {
+            masterVolume = saved.clamped(to: 0...1)
         }
         if let saved = store.object(forKey: SettingsKeys.accentVolume) as? Double {
             accentVolume = saved.clamped(to: 0...1)

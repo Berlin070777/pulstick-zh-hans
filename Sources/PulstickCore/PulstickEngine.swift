@@ -181,10 +181,27 @@ public final class PulstickEngine: ObservableObject {
     }
 
     /// スライダーのドラッグ中は値が細かく変わり続けるため、同じ値の書き込みは省く
+    @Published public var masterVolume = 1.0 {
+        didSet {
+            guard masterVolume.isFinite else {
+                masterVolume = oldValue
+                return
+            }
+            let clamped = masterVolume.clamped(to: 0...1)
+            guard masterVolume == clamped else {
+                masterVolume = clamped
+                return
+            }
+            guard masterVolume != oldValue else { return }
+            updateOutputVolumes()
+            defaults.set(masterVolume, forKey: SettingsKeys.masterVolume)
+        }
+    }
+
     @Published public var accentVolume: Double = 1.0 {
         didSet {
             guard accentVolume != oldValue else { return }
-            output.setVolumes(accent: accentVolume, normal: normalVolume)
+            updateOutputVolumes()
             defaults.set(accentVolume, forKey: SettingsKeys.accentVolume)
             syncCountInSounds()
         }
@@ -192,10 +209,14 @@ public final class PulstickEngine: ObservableObject {
     @Published public var normalVolume: Double = 0.7 {
         didSet {
             guard normalVolume != oldValue else { return }
-            output.setVolumes(accent: accentVolume, normal: normalVolume)
+            updateOutputVolumes()
             defaults.set(normalVolume, forKey: SettingsKeys.normalVolume)
             syncCountInSounds()
         }
+    }
+
+    private func updateOutputVolumes() {
+        output.setVolumes(accent: accentVolume * masterVolume, normal: normalVolume * masterVolume)
     }
 
     let output: ClickOutput
@@ -237,6 +258,7 @@ public final class PulstickEngine: ObservableObject {
         _accentBeats = Published(initialValue: stored.accentBeats)
         _restBeats = Published(initialValue: stored.restBeats)
         _subdivision = Published(initialValue: stored.subdivision)
+        _masterVolume = Published(initialValue: stored.masterVolume)
         _accentVolume = Published(initialValue: stored.accentVolume)
         _normalVolume = Published(initialValue: stored.normalVolume)
         _clickSound = Published(initialValue: stored.clickSound)
@@ -254,7 +276,7 @@ public final class PulstickEngine: ObservableObject {
             selectedSongIsTentative = !matchesCurrentSettings(selected)
         }
         syncSequencer()
-        output.setVolumes(accent: accentVolume, normal: normalVolume)
+        updateOutputVolumes()
         output.setSound(clickSound)
     }
 

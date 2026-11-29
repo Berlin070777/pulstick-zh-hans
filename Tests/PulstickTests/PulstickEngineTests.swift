@@ -1046,11 +1046,48 @@ struct PersistenceTests {
     @Test func volumesAreRestoredOnNextLaunch() {
         let defaults = InMemorySettingsStore()
         let first = PulstickEngine(defaults: defaults, output: SilentClickOutput())
-        first.accentVolume = 0.4
-        first.normalVolume = 0.2
-        let second = PulstickEngine(defaults: defaults, output: SilentClickOutput())
-        #expect(second.accentVolume == 0.4)
-        #expect(second.normalVolume == 0.2)
+        first.masterVolume = 0.5
+        first.accentVolume = 0.75
+        first.normalVolume = 0.25
+        let output = SilentClickOutput()
+        let second = PulstickEngine(defaults: defaults, output: output)
+        #expect(second.masterVolume == 0.5)
+        #expect(second.accentVolume == 0.75)
+        #expect(second.normalVolume == 0.25)
+        #expect(output.volumes?.accent == 0.375)
+        #expect(output.volumes?.normal == 0.125)
+    }
+
+    @Test func masterVolumeAdjustsOutputDuringPlaybackAndPreservesBeatVolumes() {
+        let defaults = InMemorySettingsStore()
+        defaults.set(0.75, forKey: "pulstick.accentVolume")
+        defaults.set(0.5, forKey: "pulstick.normalVolume")
+        let output = SilentClickOutput()
+        let engine = PulstickEngine(defaults: defaults, output: output)
+        #expect(engine.masterVolume == 1)
+        #expect(output.volumes?.accent == 0.75)
+        #expect(output.volumes?.normal == 0.5)
+
+        engine.start()
+        defer { engine.stop() }
+        engine.masterVolume = 0.5
+        engine.normalVolume = 0.25
+        #expect(output.volumes?.accent == 0.375)
+        #expect(output.volumes?.normal == 0.125)
+
+        engine.masterVolume = -1
+        #expect(engine.masterVolume == 0)
+        #expect(output.volumes?.accent == 0)
+        #expect(output.volumes?.normal == 0)
+        #expect(engine.isPlaying)
+
+        engine.masterVolume = 2
+        engine.masterVolume = .nan
+        #expect(engine.masterVolume == 1)
+        #expect(output.volumes?.accent == 0.75)
+        #expect(output.volumes?.normal == 0.25)
+        #expect(engine.accentVolume == 0.75)
+        #expect(engine.normalVolume == 0.25)
     }
 
     @Test func subdivisionIsRestoredOnNextLaunch() {
@@ -1882,6 +1919,7 @@ struct StoredSettingsTests {
         store.set(5, forKey: "pulstick.beats")
         store.set([-1, 0, 3, 9], forKey: "pulstick.accents")  // 範囲外の拍は捨てる
         store.set([4], forKey: "pulstick.rests")
+        store.set(-0.5, forKey: "pulstick.masterVolume")
         store.set(1.5, forKey: "pulstick.accentVolume")
         store.set(3, forKey: "pulstick.subdivision")
         store.set("wood", forKey: "pulstick.clickSound")
@@ -1891,6 +1929,7 @@ struct StoredSettingsTests {
         #expect(stored.beatsPerMeasure == 5)
         #expect(stored.accentBeats == [0, 3])
         #expect(stored.restBeats == [4])
+        #expect(stored.masterVolume == 0)
         #expect(stored.accentVolume == 1)
         #expect(stored.subdivision == .triplet)
         #expect(stored.clickSound == .wood)

@@ -26,13 +26,19 @@ public final class SilentClickOutput: ClickOutput {
         lock.withLock { _sound }
     }
     private var _sound: ClickSound?
+    var volumes: (accent: Double, normal: Double)? {
+        lock.withLock { _volumes }
+    }
+    private var _volumes: (accent: Double, normal: Double)?
 
     public func prepare() {}
     public func play(_ click: ClickKind) {
         lock.withLock { _played.append(click) }
     }
     public func stopAll() {}
-    public func setVolumes(accent: Double, normal: Double) {}
+    public func setVolumes(accent: Double, normal: Double) {
+        lock.withLock { _volumes = (accent, normal) }
+    }
     public func setSound(_ sound: ClickSound) {
         lock.withLock { _sound = sound }
     }
